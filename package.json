@@ -1,0 +1,23 @@
+{
+  "name": "cafe-gap-check",
+  "version": "1.0.0",
+  "description": "Weekly Fort Lauderdale cafe website gap-check (Trigger.dev + Firecrawl + Airtable)",
+  "scripts": {
+    "dev": "npx trigger.dev@4.9.10 dev",
+    "deploy": "npx trigger.dev@4.9.10 deploy",
+    "typecheck": "tsc --noEmit",
+    "setup:airtable": "node --env-file=.env scripts/setup-airtable.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@trigger.dev/sdk": "4.9.10"
+  },
+  "devDependencies": {
+    "@trigger.dev/build": "4.9.10",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}
