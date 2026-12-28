@@ -1,7 +1,8 @@
 import { syncEnvVars } from "@trigger.dev/build/extensions/core";
 import { defineConfig } from "@trigger.dev/sdk";
 
-// Copied from .env to Trigger.dev Production on every deploy (stored there as hidden secrets).
+// Copied from .env to Trigger.dev Production when deploying from this computer (stored there as hidden secrets).
+// GitHub builds have no .env, so they skip this and keep the keys already in Production.
 const PRODUCTION_KEYS = ["FIRECRAWL_API_KEY", "AIRTABLE_TOKEN", "AIRTABLE_BASE_ID"];
 
 export default defineConfig({
@@ -25,11 +26,12 @@ export default defineConfig({
     extensions: [
       syncEnvVars(({ environment }) => {
         if (environment !== "prod") return;
-        return PRODUCTION_KEYS.map((name) => {
-          const value = process.env[name];
-          if (!value) throw new Error(`Missing ${name} in .env, so nothing was deployed.`);
-          return { name, value, isSecret: true };
-        });
+        const missing = PRODUCTION_KEYS.filter((name) => !process.env[name]);
+        if (missing.length > 0) {
+          console.log(`Not syncing keys (missing: ${missing.join(", ")}). Keeping the ones already in Production.`);
+          return;
+        }
+        return PRODUCTION_KEYS.map((name) => ({ name, value: process.env[name]!, isSecret: true }));
       }),
     ],
   },
