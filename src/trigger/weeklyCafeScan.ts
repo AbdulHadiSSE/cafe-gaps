@@ -20,7 +20,7 @@ export const weeklyCafeScan = schedules.task({
   // The two smaller tasks retry on their own.
   retry: { maxAttempts: 1 },
   run: async (payload) => {
-    const foundOn = payload.timestamp.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    const foundOn = new Date(payload.timestamp).toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 
     const found = await findCafes.triggerAndWait({}).unwrap();
     let creditsUsed = found.creditsUsed;
